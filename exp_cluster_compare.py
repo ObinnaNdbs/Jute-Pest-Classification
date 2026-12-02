@@ -38,11 +38,12 @@ FIGURE_DIR = PROJECT_DIR / "figures" / "cluster_compare"
 MIXES = {"hsv+lbp": (["hsv", "lbp"], None), "hog+hsv+lbp": (list(FEATURE_FAMILIES), 50)}
 CHART_MIX = "hog+hsv+lbp"
 VIEWS = ("one per photo", "every copy")
-TITLES = {"full": "Full image", "crop": "Crop", "insect_only": "Insect only"}
+TITLES = {"full": "Full image", "crop": "Crop", "insect_only": "Insect only", "insect_black": "Black background"}
 GROUP_ORDER = ["moth/caterpillar", "beetle", "termite", "mite", "aphid/mealybug", "cricket"]
 N_SUBSAMPLES, SUBSAMPLE_SHARE = 200, 0.8
 HIGHLIGHT, BACKGROUND = "#2a78d6", "#d8d6d0"
-COMPARISONS = (("crop", "full"), ("insect_only", "full"), ("insect_only", "crop"))
+COMPARISONS = (("crop", "full"), ("insect_only", "full"), ("insect_only", "crop"),
+               ("insect_black", "full"), ("insect_black", "insect_only"))
 
 
 def embed(images, mix, view):
@@ -101,7 +102,7 @@ def tsne(Z):
 
 
 def plot_tsne(maps, view, path):
-    fig, axes = plt.subplots(len(IMAGE_SETS), len(GROUP_ORDER), figsize=(15, 8), facecolor=SURFACE)
+    fig, axes = plt.subplots(len(IMAGE_SETS), len(GROUP_ORDER), figsize=(15, 2.7 * len(IMAGE_SETS)), facecolor=SURFACE)
     for row, images in zip(axes, IMAGE_SETS):
         xy, group = maps[images]
         size = 6 if view == "one per photo" else 2
@@ -121,7 +122,7 @@ def plot_tsne(maps, view, path):
 
 
 def plot_dendrograms(trees, path):
-    fig, axes = plt.subplots(1, 3, figsize=(21, 7), sharex=True, facecolor=SURFACE)
+    fig, axes = plt.subplots(1, len(IMAGE_SETS), figsize=(7 * len(IMAGE_SETS), 7), sharex=True, facecolor=SURFACE)
     for ax, images in zip(axes, IMAGE_SETS):
         style(ax)
         link, class_names = trees[images]

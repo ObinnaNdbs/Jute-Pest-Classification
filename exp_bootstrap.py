@@ -19,7 +19,8 @@ from experiment_common import TRACKS, build_pipeline
 from jute_data import FEATURE_FAMILIES, load_data
 
 N_DRAWS = 2000
-COMPARISONS = (("crop", "full"), ("insect_only", "full"), ("insect_only", "crop"))
+COMPARISONS = (("crop", "full"), ("insect_only", "full"), ("insect_only", "crop"),
+               ("insect_black", "full"), ("insect_black", "insect_only"))
 
 
 def macro_f1(y, pred):

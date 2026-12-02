@@ -3,7 +3,7 @@
 One fixed model everywhere, so a difference in score comes from the data, not from
 tuning: Random Forest (300 trees) with PCA 25 on HOG.
 
-  matrix   image set (full, crop, insect_only) x split (original, clean, fair) x
+  matrix   image set (full, crop, insect_only, insect_black) x split (original, clean, fair) x
            classes (all 17, native only), scored on each split's own test set
   probes   background only vs. insect only; train on one image source, test on the other;
            original-split test images scored by whether their photo was in training
@@ -31,7 +31,7 @@ from experiment_common import PROJECT_DIR, SEED, TRACKS, build_pipeline
 from jute_data import FEATURE_FAMILIES, load_data
 
 OUT_DIR = PROJECT_DIR / "results"
-IMAGE_SETS = ("full", "crop", "insect_only")
+IMAGE_SETS = ("full", "crop", "insect_only", "insect_black")
 SPLITS = ("original", "clean", "fair")
 HOG_PCA = 25
 MIN_TRAIN, MIN_TEST = 20, 3  # images per class needed for a source-to-source comparison

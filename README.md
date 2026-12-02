@@ -1,6 +1,6 @@
 # Jute Pest Classification Without Deep Learning
 
-CS 590 project (SIUE, Fall 2026) by Obinna Ndubuisi and Luke Laurenzaza. The task is to classify 17 jute pest species from images using **handcrafted features (HOG, HSV histograms, LBP) and classical ML only**. The classifiers never see neural-network output. Neural networks are used in one optional preprocessing stage, to find the insect in each image and to group copies of the same photo (see [Fair re-evaluation](#fair-re-evaluation)).
+CS 590 project (SIUE, Fall 2026) by Obinna Ndubuisi and Luke Laurenzana. The task is to classify 17 jute pest species from images using **handcrafted features (HOG, HSV histograms, LBP) and classical ML only**. The classifiers never see neural-network output. Neural networks are used in one optional preprocessing stage, to find the insect in each image and to group copies of the same photo (see [Fair re-evaluation](#fair-re-evaluation)).
 
 The data preparation is finished: auditing, preprocessing, duplicate detection and feature extraction. This README explains what was done, what was found, and how to run the experiments on top of it. Results are in `final_results.md`. **Section 10 there has the fair score (0.49 macro-F1 on 17 classes), which is the number to quote.**
 

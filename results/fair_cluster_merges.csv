@@ -50,6 +50,23 @@ hsv+lbp,one per photo,insect_only,Scopula Emissaria,moth/caterpillar,Jute Semilo
 hsv+lbp,one per photo,insect_only,Termite,termite,Termite odontotermes (Rambur),True
 hsv+lbp,one per photo,insect_only,Termite odontotermes (Rambur),termite,Termite,True
 hsv+lbp,one per photo,insect_only,Yellow Mite,mite,Jute Aphid,False
+hsv+lbp,one per photo,insect_black,Beet Armyworm,moth/caterpillar,Jute Stem Weevil,False
+hsv+lbp,one per photo,insect_black,Black Hairy,moth/caterpillar,Jute Stem Weevil,False
+hsv+lbp,one per photo,insect_black,Cutworm,moth/caterpillar,Jute Stem Weevil,False
+hsv+lbp,one per photo,insect_black,Field Cricket,cricket,Jute Stem Weevil,False
+hsv+lbp,one per photo,insect_black,Jute Aphid,aphid/mealybug,Beet Armyworm,False
+hsv+lbp,one per photo,insect_black,Jute Hairy,moth/caterpillar,Beet Armyworm,True
+hsv+lbp,one per photo,insect_black,Jute Red Mite,mite,Jute Hairy,False
+hsv+lbp,one per photo,insect_black,Jute Semilooper,moth/caterpillar,Termite odontotermes (Rambur),False
+hsv+lbp,one per photo,insect_black,Jute Stem Girdler,beetle,Jute Semilooper,False
+hsv+lbp,one per photo,insect_black,Jute Stem Weevil,beetle,Beet Armyworm,False
+hsv+lbp,one per photo,insect_black,Leaf Beetle,beetle,Jute Stem Weevil,True
+hsv+lbp,one per photo,insect_black,Mealybug,aphid/mealybug,Jute Hairy,False
+hsv+lbp,one per photo,insect_black,Pod Borer,moth/caterpillar,Jute Aphid,False
+hsv+lbp,one per photo,insect_black,Scopula Emissaria,moth/caterpillar,Termite odontotermes (Rambur),False
+hsv+lbp,one per photo,insect_black,Termite,termite,Jute Hairy,False
+hsv+lbp,one per photo,insect_black,Termite odontotermes (Rambur),termite,Scopula Emissaria,False
+hsv+lbp,one per photo,insect_black,Yellow Mite,mite,Jute Aphid,False
 hsv+lbp,every copy,full,Beet Armyworm,moth/caterpillar,Jute Stem Weevil,False
 hsv+lbp,every copy,full,Black Hairy,moth/caterpillar,Jute Stem Weevil,False
 hsv+lbp,every copy,full,Cutworm,moth/caterpillar,Jute Stem Weevil,False
@@ -101,6 +118,23 @@ hsv+lbp,every copy,insect_only,Scopula Emissaria,moth/caterpillar,Jute Semiloope
 hsv+lbp,every copy,insect_only,Termite,termite,Termite odontotermes (Rambur),True
 hsv+lbp,every copy,insect_only,Termite odontotermes (Rambur),termite,Termite,True
 hsv+lbp,every copy,insect_only,Yellow Mite,mite,Jute Aphid,False
+hsv+lbp,every copy,insect_black,Beet Armyworm,moth/caterpillar,Jute Hairy,True
+hsv+lbp,every copy,insect_black,Black Hairy,moth/caterpillar,Field Cricket,False
+hsv+lbp,every copy,insect_black,Cutworm,moth/caterpillar,Beet Armyworm,True
+hsv+lbp,every copy,insect_black,Field Cricket,cricket,Beet Armyworm,False
+hsv+lbp,every copy,insect_black,Jute Aphid,aphid/mealybug,Pod Borer,False
+hsv+lbp,every copy,insect_black,Jute Hairy,moth/caterpillar,Beet Armyworm,True
+hsv+lbp,every copy,insect_black,Jute Red Mite,mite,Jute Hairy,False
+hsv+lbp,every copy,insect_black,Jute Semilooper,moth/caterpillar,Termite odontotermes (Rambur),False
+hsv+lbp,every copy,insect_black,Jute Stem Girdler,beetle,Jute Semilooper,False
+hsv+lbp,every copy,insect_black,Jute Stem Weevil,beetle,Beet Armyworm,False
+hsv+lbp,every copy,insect_black,Leaf Beetle,beetle,Beet Armyworm,False
+hsv+lbp,every copy,insect_black,Mealybug,aphid/mealybug,Jute Hairy,False
+hsv+lbp,every copy,insect_black,Pod Borer,moth/caterpillar,Beet Armyworm,True
+hsv+lbp,every copy,insect_black,Scopula Emissaria,moth/caterpillar,Termite odontotermes (Rambur),False
+hsv+lbp,every copy,insect_black,Termite,termite,Beet Armyworm,False
+hsv+lbp,every copy,insect_black,Termite odontotermes (Rambur),termite,Jute Hairy,False
+hsv+lbp,every copy,insect_black,Yellow Mite,mite,Jute Aphid,False
 hog+hsv+lbp,one per photo,full,Beet Armyworm,moth/caterpillar,Jute Aphid,False
 hog+hsv+lbp,one per photo,full,Black Hairy,moth/caterpillar,Cutworm,True
 hog+hsv+lbp,one per photo,full,Cutworm,moth/caterpillar,Jute Stem Weevil,False
@@ -152,6 +186,23 @@ hog+hsv+lbp,one per photo,insect_only,Scopula Emissaria,moth/caterpillar,Jute Se
 hog+hsv+lbp,one per photo,insect_only,Termite,termite,Termite odontotermes (Rambur),True
 hog+hsv+lbp,one per photo,insect_only,Termite odontotermes (Rambur),termite,Termite,True
 hog+hsv+lbp,one per photo,insect_only,Yellow Mite,mite,Jute Aphid,False
+hog+hsv+lbp,one per photo,insect_black,Beet Armyworm,moth/caterpillar,Jute Hairy,True
+hog+hsv+lbp,one per photo,insect_black,Black Hairy,moth/caterpillar,Jute Stem Weevil,False
+hog+hsv+lbp,one per photo,insect_black,Cutworm,moth/caterpillar,Beet Armyworm,True
+hog+hsv+lbp,one per photo,insect_black,Field Cricket,cricket,Jute Stem Weevil,False
+hog+hsv+lbp,one per photo,insect_black,Jute Aphid,aphid/mealybug,Beet Armyworm,False
+hog+hsv+lbp,one per photo,insect_black,Jute Hairy,moth/caterpillar,Beet Armyworm,True
+hog+hsv+lbp,one per photo,insect_black,Jute Red Mite,mite,Jute Hairy,False
+hog+hsv+lbp,one per photo,insect_black,Jute Semilooper,moth/caterpillar,Termite odontotermes (Rambur),False
+hog+hsv+lbp,one per photo,insect_black,Jute Stem Girdler,beetle,Jute Semilooper,False
+hog+hsv+lbp,one per photo,insect_black,Jute Stem Weevil,beetle,Beet Armyworm,False
+hog+hsv+lbp,one per photo,insect_black,Leaf Beetle,beetle,Jute Stem Weevil,True
+hog+hsv+lbp,one per photo,insect_black,Mealybug,aphid/mealybug,Jute Hairy,False
+hog+hsv+lbp,one per photo,insect_black,Pod Borer,moth/caterpillar,Jute Aphid,False
+hog+hsv+lbp,one per photo,insect_black,Scopula Emissaria,moth/caterpillar,Jute Hairy,True
+hog+hsv+lbp,one per photo,insect_black,Termite,termite,Jute Hairy,False
+hog+hsv+lbp,one per photo,insect_black,Termite odontotermes (Rambur),termite,Scopula Emissaria,False
+hog+hsv+lbp,one per photo,insect_black,Yellow Mite,mite,Jute Aphid,False
 hog+hsv+lbp,every copy,full,Beet Armyworm,moth/caterpillar,Jute Stem Weevil,False
 hog+hsv+lbp,every copy,full,Black Hairy,moth/caterpillar,Jute Stem Weevil,False
 hog+hsv+lbp,every copy,full,Cutworm,moth/caterpillar,Jute Stem Weevil,False
@@ -203,3 +254,20 @@ hog+hsv+lbp,every copy,insect_only,Scopula Emissaria,moth/caterpillar,Jute Semil
 hog+hsv+lbp,every copy,insect_only,Termite,termite,Termite odontotermes (Rambur),True
 hog+hsv+lbp,every copy,insect_only,Termite odontotermes (Rambur),termite,Termite,True
 hog+hsv+lbp,every copy,insect_only,Yellow Mite,mite,Jute Aphid,False
+hog+hsv+lbp,every copy,insect_black,Beet Armyworm,moth/caterpillar,Jute Hairy,True
+hog+hsv+lbp,every copy,insect_black,Black Hairy,moth/caterpillar,Field Cricket,False
+hog+hsv+lbp,every copy,insect_black,Cutworm,moth/caterpillar,Beet Armyworm,True
+hog+hsv+lbp,every copy,insect_black,Field Cricket,cricket,Beet Armyworm,False
+hog+hsv+lbp,every copy,insect_black,Jute Aphid,aphid/mealybug,Pod Borer,False
+hog+hsv+lbp,every copy,insect_black,Jute Hairy,moth/caterpillar,Beet Armyworm,True
+hog+hsv+lbp,every copy,insect_black,Jute Red Mite,mite,Jute Hairy,False
+hog+hsv+lbp,every copy,insect_black,Jute Semilooper,moth/caterpillar,Termite odontotermes (Rambur),False
+hog+hsv+lbp,every copy,insect_black,Jute Stem Girdler,beetle,Jute Semilooper,False
+hog+hsv+lbp,every copy,insect_black,Jute Stem Weevil,beetle,Beet Armyworm,False
+hog+hsv+lbp,every copy,insect_black,Leaf Beetle,beetle,Beet Armyworm,False
+hog+hsv+lbp,every copy,insect_black,Mealybug,aphid/mealybug,Jute Hairy,False
+hog+hsv+lbp,every copy,insect_black,Pod Borer,moth/caterpillar,Beet Armyworm,True
+hog+hsv+lbp,every copy,insect_black,Scopula Emissaria,moth/caterpillar,Termite odontotermes (Rambur),False
+hog+hsv+lbp,every copy,insect_black,Termite,termite,Beet Armyworm,False
+hog+hsv+lbp,every copy,insect_black,Termite odontotermes (Rambur),termite,Jute Hairy,False
+hog+hsv+lbp,every copy,insect_black,Yellow Mite,mite,Jute Aphid,False

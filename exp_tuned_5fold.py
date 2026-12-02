@@ -29,7 +29,8 @@ from experiment_common import PROJECT_DIR, TRACKS, build_pipeline
 from jute_data import FEATURE_FAMILIES, load_data
 
 SOURCES = ("native_256", "resized")
-COMPARISONS = (("crop", "full"), ("insect_only", "full"), ("insect_only", "crop"))
+COMPARISONS = (("crop", "full"), ("insect_only", "full"), ("insect_only", "crop"),
+               ("insect_black", "full"), ("insect_black", "insect_only"))
 
 
 def fit_predict(pipe, X, y, train, test):

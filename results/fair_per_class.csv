@@ -50,6 +50,23 @@ all,insect_only,Scopula Emissaria,46,0.6966292134831461
 all,insect_only,Termite,22,0.5116279069767442
 all,insect_only,Termite odontotermes (Rambur),21,0.375
 all,insect_only,Yellow Mite,23,0.13953488372093023
+all,insect_black,Beet Armyworm,193,0.40148698884758366
+all,insect_black,Black Hairy,35,0.4482758620689655
+all,insect_black,Cutworm,91,0.4838709677419355
+all,insect_black,Field Cricket,42,0.30985915492957744
+all,insect_black,Jute Aphid,225,0.6214953271028038
+all,insect_black,Jute Hairy,62,0.3269230769230769
+all,insect_black,Jute Red Mite,204,0.8883826879271071
+all,insect_black,Jute Semilooper,22,0.4444444444444444
+all,insect_black,Jute Stem Girdler,23,0.6153846153846154
+all,insect_black,Jute Stem Weevil,317,0.7257142857142858
+all,insect_black,Leaf Beetle,37,0.6027397260273972
+all,insect_black,Mealybug,120,0.6379928315412187
+all,insect_black,Pod Borer,28,0.43333333333333335
+all,insect_black,Scopula Emissaria,46,0.7010309278350515
+all,insect_black,Termite,22,0.5531914893617021
+all,insect_black,Termite odontotermes (Rambur),21,0.4444444444444444
+all,insect_black,Yellow Mite,23,0.14285714285714285
 native12,full,Black Hairy,29,0.5416666666666666
 native12,full,Field Cricket,27,0.2564102564102564
 native12,full,Jute Aphid,36,0.6097560975609756
@@ -86,3 +103,15 @@ native12,insect_only,Scopula Emissaria,40,0.7631578947368421
 native12,insect_only,Termite,16,0.6111111111111112
 native12,insect_only,Termite odontotermes (Rambur),21,0.6
 native12,insect_only,Yellow Mite,23,0.3333333333333333
+native12,insect_black,Black Hairy,29,0.5862068965517241
+native12,insect_black,Field Cricket,27,0.35555555555555557
+native12,insect_black,Jute Aphid,36,0.6265060240963856
+native12,insect_black,Jute Hairy,55,0.46464646464646464
+native12,insect_black,Jute Semilooper,17,0.55
+native12,insect_black,Jute Stem Girdler,17,0.6666666666666666
+native12,insect_black,Leaf Beetle,19,0.7
+native12,insect_black,Pod Borer,25,0.5777777777777777
+native12,insect_black,Scopula Emissaria,40,0.8
+native12,insect_black,Termite,16,0.7428571428571429
+native12,insect_black,Termite odontotermes (Rambur),21,0.625
+native12,insect_black,Yellow Mite,23,0.20512820512820512

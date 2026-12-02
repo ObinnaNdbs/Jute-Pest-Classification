@@ -1,0 +1,11 @@
+true,predicted,count
+Beet Armyworm,Jute Stem Weevil,7
+Jute Stem Weevil,Cutworm,5
+Jute Aphid,Yellow Mite,5
+Jute Hairy,Jute Aphid,4
+Jute Aphid,Beet Armyworm,4
+Jute Stem Weevil,Beet Armyworm,4
+Mealybug,Jute Aphid,4
+Beet Armyworm,Jute Aphid,4
+Jute Aphid,Mealybug,3
+Jute Aphid,Termite odontotermes (Rambur),3

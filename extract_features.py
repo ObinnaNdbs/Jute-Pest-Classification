@@ -35,6 +35,8 @@ Other image sets (need vision/locate_insects.py first; written to features/<name
   insect_only  - insect crop, HSV and LBP counted only inside the insect mask;
                  HOG stays on the whole crop, because masking would add false edges
   background   - full image, HSV and LBP counted only outside the insect mask
+  insect_black - insect crop with the background painted black (make_black_images.py);
+                 every feature uses the whole image, so the black pixels are counted too
 
 Usage:
     python extract_features.py
@@ -116,6 +118,12 @@ def extract_one(path: Path, box: tuple[int, int, int, int], mask: np.ndarray | N
             lbp_features(img_as_ubyte(gray), box, mask).astype(np.float32))
 
 
+def black_path(crop_path: str) -> str:
+    """Where make_black_images.py writes the black-background version of a crop."""
+    assert crop_path.startswith("Jute_Pest_Crop256/"), crop_path
+    return "Jute_Pest_Black256/" + crop_path[len("Jute_Pest_Crop256/"):]
+
+
 def unpack_masks(packed: np.ndarray) -> np.ndarray:
     side = PARAMS["image_size"]
     return np.unpackbits(packed, axis=1)[:, :side * side].reshape(-1, side, side).astype(bool)
@@ -130,6 +138,11 @@ def apply_variant(meta: pd.DataFrame) -> list:
     assert (located["original"] == meta["original"]).all(), "insect_boxes.csv and the manifest rows differ"
     meta["found"] = located["found"].astype(str) == "True"
     stored = np.load(PROJECT_DIR / "insect_masks.npz")
+    if IMAGES == "insect_black":  # the image itself is blacked out, so every pixel is counted
+        meta["processed"] = located["crop_path"].map(black_path)
+        meta[["box_left", "box_top"]] = 0
+        meta[["box_right", "box_bottom"]] = side
+        return [None] * len(meta)
     if IMAGES in ("crop", "insect_only"):
         meta["processed"] = located["crop_path"]
         meta[["box_left", "box_top"]] = 0

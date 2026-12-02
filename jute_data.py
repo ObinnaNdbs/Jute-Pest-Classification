@@ -30,7 +30,7 @@ SPLIT_SCHEMES = ("original", "clean", "fair")
 SUBSETS = ("all", "native12")
 FAIR_FILE = PROJECT_DIR / "fair_split.csv"
 # Which images and split the experiment scripts use; set these to rerun them unchanged.
-# Images: full, crop, insect_only or background (see extract_features.py).
+# Images: full, crop, insect_only, insect_black or background (see extract_features.py).
 IMAGES = os.environ.get("JUTE_IMAGES", "full")
 SPLIT = os.environ.get("JUTE_SPLIT", "original")
 # A class joins the native12 subset if it has enough native 256x256 images to
