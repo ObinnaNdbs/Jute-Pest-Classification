@@ -10,6 +10,8 @@ Follows on from `midpoint_summary.md`. All numbers below use the updated feature
 3. **Best result on the supplied split:** Random Forest on HOG + HSV + LBP (PCA on HOG), 17 classes: **0.910 test macro-F1, or 0.864 with known duplicates removed.** On resized images it gets 0.711, or 0.544 with known duplicates removed.
 4. **Color does most of the work.** HSV alone nearly matches the best mix. PCA makes HOG usable but HOG adds little on top of color.
 5. **Pests don't group by insect type in these features.** Beetles do not cluster with beetles.
+6. **Removing the background helps a little.** Insect-only and black-background images score highest on the fair split (0.515 and 0.517 on 17 classes); tuned separately, black background reaches 0.522, +0.05 over full images (section 11.1).
+7. **A neural network on raw pixels scores about half as well** (0.22 to 0.30 on 17 classes) as handcrafted features + Random Forest (section 11.2).
 
 **How to read the scores:** macro-F1 (0 to 1) averages over classes equally. "Native" means the image was already 256×256. "Resized" means it was a different size and we resized it. "Grouped CV" is 5-fold cross-validation on train+val that keeps known duplicates in one fold.
 
@@ -489,7 +491,61 @@ Results: `results/fair_matrix.csv`, `fair_probes.csv`, `fair_copy_probe.csv`, `f
 | `.../tsne_by_source.png`, `tsne_by_species.png` | t-SNE maps; each image set uses its own best features and every copy |
 | `figures/cluster_compare/tsne_groups_one_per_photo.png` | t-SNE maps by insect group, same features on full, crop and insect-only, one image per photo |
 | `figures/cluster_compare/tsne_groups_every_copy.png` | Same, with every copy of each photo |
-| `figures/cluster_compare/dendrograms_one_per_photo.png` | Which pests look alike, the three image sets side by side on one scale |
+| `figures/cluster_compare/dendrograms_one_per_photo.png` | Which pests look alike, the image sets side by side on one scale |
+
+---
+
+## 11. Black background, and a neural network on pixels for comparison
+
+Two follow-ups, both on the fair split and scored the same way as section 10 (every distinct photo once, 95% ranges from the same 2,000 photo resamples).
+
+### 11.1 Black background (`make_black_images.py`)
+
+A fourth image set, `insect_black`: the insect crop with every pixel outside the SAM 2 outline set to black (`Jute_Pest_Black256/`). Unlike insect-only, the image itself changes, so HOG also sees only the insect's outline. Every feature counts the whole image, black pixels included. The 137 images with no insect detected stay unchanged. A few outlines are wrong (for example, one caterpillar whose mask is inverted); insect-only has the same errors.
+
+Fixed model (Random Forest, PCA 25 on HOG), macro-F1:
+
+| Classes | Split | Full | Crop | Insect only | Black background |
+|---|---|---|---|---|---|
+| 17 | Original | 0.910 | 0.908 | 0.880 | 0.939 |
+| 17 | Known duplicates removed | 0.864 | 0.876 | 0.852 | 0.908 |
+| 17 | **Fair 5-fold** | 0.490 | 0.481 | 0.515 | **0.517** (0.481 to 0.547) |
+| 12 native | Original | 1.000 | 0.996 | 0.905 | 0.973 |
+| 12 native | Known duplicates removed | 1.000 | 1.000 | 0.882 | 0.966 |
+| 12 native | **Fair 5-fold** | 0.577 | 0.558 | **0.635** | 0.575 (0.518 to 0.624) |
+
+- **17 classes:** black background ties insect-only (+0.001, range −0.025 to +0.027) and leads full by +0.027 (−0.004 to +0.058), within noise.
+- **12 classes:** black background falls back to the full-image level and is clearly below insect-only (−0.059, range −0.106 to −0.013).
+- **HOG works better on black images.** HOG alone scores 0.276 in CV with Random Forest, against 0.187 to 0.199 on full images and crops, and the PCA sweep picks 100 components instead of 50.
+- **Tuned separately** (all steps of 10.6; feature settings unchanged, Random Forest won again): 0.522 (0.484 to 0.552) on 17 classes, the best tuned score of any image set. Tuned black minus tuned full: **+0.050 (+0.018 to +0.083)**; minus tuned insect-only: +0.029 (+0.002 to +0.053). On 12 classes, tuned black scores 0.583, below tuned insect-only (−0.038, range −0.089 to +0.014).
+- **Clustering** (same features, one image per photo): nearest other photo is the same species 0.520, level with insect-only (0.518) and above full and crop (0.357, 0.359). Mites (0.81) and beetles (0.71) group as on insect-only; termites group worse (0.30 vs 0.60), likely because the outlines fail on termite swarms. K-means still barely finds the species (ARI 0.05).
+
+Files: `results_insect_black_fair/`, `figures/final_insect_black_fair/`, and the four-set versions of `results/fair_matrix.csv`, `fair_bootstrap.csv`, `fair_tuned_5fold.csv`, `fair_cluster_*.csv` and `figures/cluster_compare/`.
+
+### 11.2 Neural network on raw pixels (`neural/pixel_mlp.py`, `exp_nn_compare.py`)
+
+The professor allowed a supervised neural network as a **comparison only**. The main classifiers stay handcrafted features + classical ML.
+
+- **Model:** fully connected network (no convolutions, no pretrained weights). The image is resized to 64×64, flattened to 12,288 values and standardized; 1 hidden layer (32 or 64 ReLU nodes) or 2 hidden layers (32-32 or 64-64).
+- **Training:** AdamW (learning rate 1e-3, weight decay 1e-4), batch 128, early stopping on macro-F1 of 15% of the training photos (all their copies held out), patience 20. Three seeds per setting, on the GPU.
+- **Evaluation:** the same fair folds as the Random Forest, each photo scored once. The network size per image set is chosen by validation score, never by the scored photos.
+
+| Fair macro-F1 | Random Forest (fixed) | Best 1-layer | Best 2-layer |
+|---|---|---|---|
+| 17 classes, full | 0.490 | 0.219 | 0.229 |
+| 17 classes, crop | 0.481 | 0.262 | 0.279 |
+| 17 classes, black background | 0.517 | 0.267 | **0.300** |
+| 12 classes, full | 0.577 | 0.265 | 0.291 |
+| 12 classes, crop | 0.558 | 0.332 | 0.330 |
+| 12 classes, black background | 0.575 | 0.289 | 0.311 |
+
+- **The network loses by 0.22 to 0.29 in every case.** Chosen network minus Random Forest, 17 classes: full −0.270 (−0.303 to −0.236), crop −0.219 (−0.252 to −0.186), black −0.217 (−0.248 to −0.183). 12 classes: −0.285, −0.227, −0.264, all with ranges far below zero.
+- **Two layers help a little on 17 classes:** 2×64 minus 1×64 is +0.009 (full, within noise), +0.017 (crop) and +0.033 (black). On 12 classes there is no consistent difference. 64 nodes beat 32 by about 0.01 to 0.02.
+- **Isolating the insect helps the network more than the forest.** On 17 classes: crop over full +0.042 (+0.024 to +0.061), black over full **+0.080 (+0.057 to +0.104)**.
+- **Image size:** 32×32 scores about the same as 64×64 (black, 17 classes: 0.29 to 0.30); 128×128 is no better.
+- **Why it loses:** about 1,500 distinct photos is very little for learning from raw pixels, a fully connected network has no built-in sense of position or shape, and it starts to overfit within about 10 epochs.
+
+Files: `results/pixel_mlp_predictions.csv`, `pixel_mlp_runs.csv`, `pixel_mlp_scores.csv`, `pixel_mlp_differences.csv`, `figures/neural/nn_vs_forest.png`.
 
 ---
 

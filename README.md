@@ -2,7 +2,7 @@
 
 CS 590 project (SIUE, Fall 2026) by Obinna Ndubuisi and Luke Laurenzana. The task is to classify 17 jute pest species from images using **handcrafted features (HOG, HSV histograms, LBP) and classical ML only**. The classifiers never see neural-network output. Neural networks are used in one optional preprocessing stage, to find the insect in each image and to group copies of the same photo (see [Fair re-evaluation](#fair-re-evaluation)).
 
-The data preparation is finished: auditing, preprocessing, duplicate detection and feature extraction. This README explains what was done, what was found, and how to run the experiments on top of it. Results are in `final_results.md`. **Section 10 there has the fair score (0.49 macro-F1 on 17 classes), which is the number to quote.**
+The data preparation is finished: auditing, preprocessing, duplicate detection and feature extraction. This README explains what was done, what was found, and how to run the experiments on top of it. Results are in `final_results.md`. **Section 10 there has the fair score (0.49 macro-F1 on 17 classes), which is the number to quote.** Section 11 adds black-background images and a comparison with a neural network on raw pixels. The final presentation is in `Presentations/Final/`.
 
 ---
 
@@ -238,6 +238,20 @@ Two environment variables select what the experiment scripts use:
 For example, in PowerShell: `$env:JUTE_IMAGES = "crop"; $env:JUTE_SPLIT = "fair"; python exp_grid.py`. With both unset, the scripts behave as before and write to `results/`.
 
 In code, use `load_data(split="fair", combine_train_val=True, images="crop")`. The fair test set has one image per photo; pass `fair_all_copies=True` for every copy.
+
+### Black background and the pixel neural network
+
+Both run after the fair re-evaluation above.
+
+| # | Command | Environment | What it does | Output |
+|---|---|---|---|---|
+| 1 | `python make_black_images.py` | `.venv` | Insect crops with the background painted black | `Jute_Pest_Black256/` |
+| 2 | `extract_features.py` with `JUTE_IMAGES=insect_black` | `.venv` | Features for the black-background images | `features/insect_black/` |
+| 3 | The `exp_*.py` scripts with `JUTE_SPLIT=fair`, `JUTE_IMAGES=insect_black`, then `exp_matrix.py`, `exp_bootstrap.py`, `exp_tuned_5fold.py`, `exp_cluster_compare.py` | `.venv` | Full pipeline and four-set comparisons | `results_insect_black_fair/`, `results/fair_*.csv` |
+| 4 | `python neural/pixel_mlp.py` | `.venv-vision` (GPU) | Comparison only: fully connected networks (1-2 hidden layers, 32/64 nodes) on raw pixels, same fair folds | `results/pixel_mlp_predictions.csv`, `pixel_mlp_runs.csv` |
+| 5 | `python exp_nn_compare.py` | `.venv` | Scores the networks next to the Random Forest with 95% ranges | `results/pixel_mlp_scores.csv`, `pixel_mlp_differences.csv`, `figures/neural/nn_vs_forest.png` |
+
+The neural network is a comparison baseline the professor allowed; the classifiers in the main pipeline still use only HOG, HSV and LBP.
 
 ## Known limitations
 
